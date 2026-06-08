@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eagle Social Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="main.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="logo-badge">E</div>
+          <span class="logo-text">Eagle</span>
+        </div>
+        <nav class="mid-header">
+          <button class="nav-tab active">Home</button>
+          <button class="nav-tab">Profile</button>
+        </nav>
+        <div class="right-header">
+          <div class="user-avatar-small">S</div>
+          <span class="user-name">Saqer</span>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <!-- Main Layout Grid -->
+      <div class="main-content-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar left-sidebar">
+          <div class="sidebar-card profile-card">
+            <div class="profile-banner"></div>
+            <div class="profile-avatar-large">S</div>
+            <h2 class="profile-username">Saqer Shehadeh</h2>
+            <p class="profile-headline">Junior Web Developer</p>
+            <hr class="divider" />
+            <div class="profile-stats">
+              <div class="stat-row">
+                <span>Profile views</span>
+                <span class="stat-num">142</span>
+              </div>
+              <div class="stat-row">
+                <span>Post impressions</span>
+                <span class="stat-num">1,024</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Feed Section -->
+        <main class="posts-section">
+          <!-- Dynamically populated by main.js -->
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar right-sidebar">
+          <div class="sidebar-card info-card">
+            <h3 class="card-title">Trending Topics</h3>
+            <ul class="trending-list">
+              <li>
+                <span class="trend-tag">#JavaScript</span>
+                <span class="trend-posts">12.5K posts</span>
+              </li>
+              <li>
+                <span class="trend-tag">#WebDev</span>
+                <span class="trend-posts">8.2K posts</span>
+              </li>
+              <li>
+                <span class="trend-tag">#Promises</span>
+                <span class="trend-posts">4.1K posts</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

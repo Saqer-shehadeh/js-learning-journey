@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Training Playground</title>
+  </head>
+  <body>
+    <h1 style="text-align: center; font-family: sans-serif; margin-top: 100px;">
+      JS Learning & Training Playground
+    </h1>
+    <p style="text-align: center; font-family: sans-serif; color: #666;">
+      Open the browser console (F12) to see results and play with code snippets.
+    </p>
+  </body>
+  <script>
+    // ========================================================================
+    // 1. Array Operations and Destructuring Exercises
+    // ========================================================================
+
+    // const salaries = [1000, 2000, 1500, 3000, 800];
+    // let totalBudget = salaries
+    //   .filter((u) => u > 1200)
+    //   .map((u) => u + (u * 10) / 100)
+    //   .reduce((total, salary) => total + salary, 0);
+    //
+    // console.log(totalBudget);
+
+    // const cars = [
+    //   { brand: "Toyota", model: "Camry", year: 2020 },
+    //   { brand: "Tesla", model: "Model 3", year: 2022 },
+    //   { brand: "BMW", model: "X5", year: 2019 },
+    // ];
+    //
+    // const myCar = cars.find((u) => u.brand === "Tesla");
+    // console.log(myCar);
+
+    // const product = {
+    //   title: "iPhone 15",
+    //   price: 1000,
+    //   specs: {
+    //     color: "Black",
+    //     storage: "256GB",
+    //   },
+    // };
+    // // const {price,specs:{color}}=product
+
+    // const {
+    //   title,
+    //   specs: { storage },
+    // } = product;
+    // console.log(title, storage, price, color);
+    // console.log(product.specs?.rating);
+
+    // const state = {
+    //   user: {
+    //     id: 5,
+    //     profile: {
+    //       name: "Hassan",
+    //       role: "Admin",
+    //     },
+    //   },
+    //   status: "active",
+    // };
+
+    // let {
+    //   user: {
+    //     profile: { name: userName, role: userRole },
+    //   },
+    // } = state;
+    // const { status: active } = state;
+    // console.log(userName, userRole);
+    // console.log(active);
+
+    // const newState = { ...state, status: "offline" };
+    // console.log(newState);
+
+
+    // ========================================================================
+    // 2. Asynchronous Callbacks & Nested Sequences (Callback Hell)
+    // ========================================================================
+
+    // const [userSign, postsSign, commentsSign] = [true, true, false];
+    //
+    // function fetchUser(callback) {
+    //   setTimeout(() => {
+    //     let success = userSign;
+    //     if (success) {
+    //       callback(null, { id: 1, name: "ahmad", age: 20 });
+    //     } else {
+    //       callback("failed fetch user", null);
+    //     }
+    //   }, 1000);
+    // }
+    //
+    // function fetchPosts(userId, callback) {
+    //   setTimeout(() => {
+    //     let success = postsSign;
+    //     if (success) {
+    //       callback(null, [
+    //         { id: 2, title: "zoo" },
+    //         { id: 3, title: "happy land" },
+    //       ]);
+    //     } else {
+    //       callback("failed fetch posts", null);
+    //     }
+    //   }, 1000);
+    // }
+    //
+    // function fetchComments(postId, callback) {
+    //   setTimeout(() => {
+    //     let success = commentsSign;
+    //     if (success) {
+    //       callback(null, [
+    //         { id: 2, text: "zoo is amazing" },
+    //         { id: 3, title: "happy land is amazing" },
+    //       ]);
+    //     } else {
+    //       callback("failed fetch comments", null);
+    //     }
+    //   }, 1000);
+    // }
+
+    // fetchUser((userError, user) => {
+    //   if (userError) {
+    //     console.error(userError);
+    //   } else {
+    //     console.log(user);
+    //     fetchPosts(user.id, (postsError, posts) => {
+    //       if (postsError) {
+    //         console.error(postsError);
+    //       } else {
+    //         console.log(posts);
+    //         fetchComments(posts[0].id, (commentsError, comments) => {
+    //           if (commentsError) {
+    //             console.error(commentsError);
+    //           } else {
+    //             console.log(comments);
+    //           }
+    //         });
+    //       }
+    //     });
+    //   }
+    // });
+
+    // function placeOrder(item, callback) {
+    //   setTimeout(() => {
+    //     if (item) {
+    //       callback(null, { orderId: 1, name: "pizza" });
+    //     } else {
+    //       callback("please choose an item", null);
+    //     }
+    //   }, 2000);
+    // }
+    //
+    // function prepareFood(orderId, callback) {
+    //   setTimeout(() => {
+    //     callback(null, "food is ready");
+    //   }, 1000);
+    // }
+    //
+    // function deliverFood(status, callback) {
+    //   setTimeout(() => {
+    //     if (status.includes("ready")) {
+    //       callback(null, "food is delivered");
+    //     } else {
+    //       callback("failed to deliver");
+    //     }
+    //   }, 1000);
+    // }
+
+    // placeOrder("pizza", (orderError, order) => {
+    //   if (orderError) {
+    //     console.log(orderError);
+    //   } else {
+    //     console.log(order);
+    //     prepareFood(order.id, (prepareError, food) => {
+    //       if (prepareError) {
+    //         console.log(prepareError);
+    //       } else {
+    //         console.log(food);
+    //         deliverFood(food, (deliverError, delivered) => {
+    //           if (deliverError) {
+    //             console.log(deliverError);
+    //           } else {
+    //             console.log(delivered);
+    //           }
+    //         });
+    //       }
+    //     });
+    //   }
+    // });
+
+    // function uploadVideo(videoName, callback) {
+    //   setTimeout(() => {
+    //     if (videoName) {
+    //       callback(null, { fileName: "tutorial.mp4", size: "50MB" });
+    //     } else {
+    //       callback("wrong video name");
+    //     }
+    //   }, 3000);
+    // }
+    //
+    // function compressVideo(file, callback) {
+    //   setTimeout(() => {
+    //     if (file?.size) {
+    //       callback(null, { fileName: "tutorial.mp4", compressedSize: "10MB" });
+    //     } else {
+    //       callback("error while compressing");
+    //     }
+    //   }, 2000);
+    // }
+    //
+    // function applyFilter(file, filterName, callback) {
+    //   setTimeout(() => {
+    //     if (filterName === "4k") callback("4k not supported");
+    //     else {
+    //       callback(null, "Filter [filterName] applied to tutorial.mp4");
+    //     }
+    //   }, 1000);
+    // }
+    //
+    // function publishVideo(status, callback) {
+    //   setTimeout(() => {
+    //     if (status.includes("applied"))
+    //       callback(null, "Video is LIVE on YouTube! 🚀");
+    //     else {
+    //       callback("Publishing Failed", null);
+    //     }
+    //   }, 1500);
+    // }
+
+    // uploadVideo("zoo video", (nameError, videoName) => {
+    //   if (nameError) {
+    //     console.error(nameError);
+    //   } else {
+    //     console.log(videoName);
+    //     compressVideo(videoName, (compressError, compressed) => {
+    //       if (compressError) {
+    //         console.error(compressError);
+    //       } else {
+    //         applyFilter("tutorial", "8k", (filterError, filtered) => {
+    //           if (filterError) {
+    //             console.error(filterError);
+    //           } else {
+    //             publishVideo(filtered, (publishError, published) => {
+    //               if (publishError) {
+    //                 console.error(publishError);
+    //               } else {
+    //                 console.log(published);
+    //               }
+    //             });
+    //           }
+    //         });
+    //       }
+    //     });
+    //   }
+    // });
+
+    // function login(pass, email, callback) {
+    //   if (pass == 123 && email == "saqer") {
+    //     callback(null, { name: "saqer" });
+    //   } else {
+    //     callback("wrong credentials", null);
+    //   }
+    // }
+    //
+    // login(123, "saqer", (loginError, userName) => {
+    //   if (loginError) {
+    //     console.error(loginError);
+    //   } else {
+    //     console.log(userName);
+    //   }
+    // });
+
+    // function login(pass, email, callback) {
+    //   setTimeout(() => {
+    //     if (pass == 123 && email == "saqer") {
+    //       callback(null, email);
+    //     } else {
+    //       callback("wrong credentials", null);
+    //     }
+    //   }, 2000);
+    // }
+    //
+    // login(123, "saqer", (loginError, email) => {
+    //   if (loginError) {
+    //     console.error(loginError);
+    //   } else {
+    //     console.log(email);
+    //   }
+    // });
+
+
+    // ========================================================================
+    // 3. Promises and Chaining Sequences
+    // ========================================================================
+
+    // function login(email, pass) {
+    //   return new Promise((resolve, reject) => {
+    //     if (email == "saqer" && pass == 123) {
+    //       resolve(email);
+    //     } else {
+    //       reject("wrong data");
+    //     }
+    //   });
+    // }
+    //
+    // login("saqer", 123)
+    //   .then((data) => {
+    //     console.log(data);
+    //   })
+    //   .catch((error) => {
+    //     console.log(error);
+    //   });
+
+    // function uploadVideo(videoName) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       if (videoName) {
+    //         resolve({ fileName: "tutorial.mp4", size: "50MB" });
+    //       } else {
+    //         reject("Upload Failed: No file selected");
+    //       }
+    //     }, 1000);
+    //   });
+    // }
+    //
+    // function compressVideo(file) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       if (file?.size) {
+    //         resolve({ fileName: "tutorial.mp4", compressedSize: "10MB" });
+    //       } else {
+    //         reject("error while compressing");
+    //       }
+    //     }, 2000);
+    //   });
+    // }
+    //
+    // function publish({ fileName }) {
+    //   return new Promise((resolve, reject) => {
+    //     if (fileName) {
+    //       resolve("published !!!");
+    //     } else {
+    //       reject("error while publishing");
+    //     }
+    //   });
+    // }
+    //
+    // uploadVideo("zoo Video")
+    //   .then((file) => {
+    //     console.log("uploaded");
+    //     return compressVideo(file);
+    //   })
+    //   .then((compressed) => {
+    //     console.log("compressed");
+    //     return publish(compressed);
+    //   })
+    //   .then((published) => {
+    //     console.log("published");
+    //   })
+    //   .catch((error) => {
+    //     console.error(error);
+    //   });
+
+    // function fetchProducts() {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       resolve([
+    //         { id: 1, name: "Laptop", price: 1000 },
+    //         { id: 2, name: "Phone", price: 500 },
+    //         { id: 3, name: "Tablet", price: 300 },
+    //       ]);
+    //     }, 1000);
+    //   });
+    // }
+    //
+    // function filterExpensiveProducts(products) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       if (products.length == 0) {
+    //         reject("No products found");
+    //       } else {
+    //         resolve(products.filter(item => item.price > 400));
+    //       }
+    //     }, 1000);
+    //   });
+    // }
+    //
+    // function calculateTotal(filteredProducts) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       let total = filteredProducts.reduce((acc, item) => acc += item.price, 0);
+    //       resolve(total);
+    //     }, 1000);
+    //   });
+    // }
+    //
+    // fetchProducts()
+    //   .then((products) => {
+    //     console.log(products);
+    //     return filterExpensiveProducts(products);
+    //   })
+    //   .then((expProducts) => {
+    //     console.log(expProducts);
+    //     return calculateTotal(expProducts);
+    //   })
+    //   .then((total) => {
+    //     console.log(total);
+    //   })
+    //   .catch((error) => {
+    //     console.error(error);
+    //   });
+
+    // function login(email, pass, callback) {
+    //   setTimeout(() => {
+    //     if (email == "saqer" && pass == 123) {
+    //       callback(null, email);
+    //     } else {
+    //       callback("wrong data", null);
+    //     }
+    //   }, 1000);
+    // }
+    //
+    // function getProfile(email, callback) {
+    //   setTimeout(() => {
+    //     if (email == "saqer") {
+    //       callback(null, { name: "Saqer Shehadeh", age: 20 });
+    //     } else {
+    //       callback("wrong email", null);
+    //     }
+    //   }, 2000);
+    // }
+    //
+    // login("saqer", 123, (loginError, user) => {
+    //   if (loginError) {
+    //     console.error(loginError);
+    //   } else {
+    //     console.log("user is :", user);
+    //     getProfile(user, (profileError, profile) => {
+    //       if (profileError) {
+    //         console.error(profileError);
+    //       } else {
+    //         console.log(profile);
+    //       }
+    //     });
+    //   }
+    // });
+
+
+    // ========================================================================
+    // 4. Modern Async / Await Syntactic Sugar
+    // ========================================================================
+
+    // function login(email, pass) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       if (email == "saqer" && pass == 123) {
+    //         resolve({ email, pass });
+    //       } else {
+    //         reject("wrong data");
+    //       }
+    //     }, 1000);
+    //   });
+    // }
+    //
+    // function getProfile({ email }) {
+    //   return new Promise((resolve, reject) => {
+    //     setTimeout(() => {
+    //       if (email == "saqer") {
+    //         resolve({ name: "saqer", age: 20 });
+    //       } else {
+    //         reject("wrong profile info");
+    //       }
+    //     }, 2000);
+    //   });
+    // }
+    //
+    // console.log("start logging in ....");
+    // login("saqer", 123)
+    //   .then((data) => {
+    //     console.log("logged in with data :");
+    //     console.log(data);
+    //     return getProfile(data);
+    //   })
+    //   .then((profile) => {
+    //     console.log("profile data is ", profile.name, "    ", profile.age);
+    //   })
+    //   .catch((error) => {
+    //     console.error(error);
+    //   });
+
+    // async function login(email, pass) {
+    //   if (email == "saqer" && pass == 123) {
+    //     return { email, pass };
+    //   } else {
+    //     throw new Error("wrong data");
+    //   }
+    // }
+    //
+    // async function getProfile({ email }) {
+    //   if (email == "saqer") {
+    //     return ({ name: "saqer", age: 20 });
+    //   } else {
+    //     throw new Error("wrong profile info");
+    //   }
+    // }
+    //
+    // async function handleLogin(email, pass) {
+    //   try {
+    //     const user = await login(email, pass);
+    //     const profile = await getProfile(user);
+    //     console.log(user);
+    //   } catch (error) {
+    //     console.error(error);
+    //   }
+    // }
+    // handleLogin("saqer", 123);
+
+    // async function uploadVideo(fileName) {
+    //   if (fileName) {
+    //     return (fileName);
+    //   } else {
+    //     throw new Error("wrong file name");
+    //   }
+    // }
+    //
+    // async function resizeVideo(fileName) {
+    //   if (fileName) {
+    //     return ({ fileName, resized: true });
+    //   } else {
+    //     throw new Error("error while resizing");
+    //   }
+    // }
+    //
+    // async function publish(file) {
+    //   if (file?.resized === true) {
+    //     return ("published !!!");
+    //   } else {
+    //     throw new Error("error while publishing");
+    //   }
+    // }
+    //
+    // async function handlePublish(fileName) {
+    //   let isLoading = true;
+    //   console.log("starting ...");
+    //   try {
+    //     const uploadedVideo = await uploadVideo(fileName);
+    //     console.log("uploaded ! ");
+    //     const resizedVideo = await resizeVideo(uploadedVideo);
+    //     console.log("resized ! ");
+    //     const publishedVideo = await publish(resizedVideo);
+    //     console.log("publishedVideo ! ");
+    //     console.log(publishedVideo);
+    //     console.log("finished");
+    //     isLoading = false;
+    //   } catch (error) {
+    //     console.error(error);
+    //   }
+    // }
+    // handlePublish("saqer");
+
+    // ========================================================================
+    // 5. LocalStorage Web API Playground
+    // ========================================================================
+    // localStorage.setItem("name", "saqer");
+    // console.log(localStorage.getItem("name"));
+  </script>
+</html>

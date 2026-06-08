@@ -1,0 +1,343 @@
+/* ==========================================
+   todolist-localStorage - Design System
+   ========================================== */
+
+:root {
+  --bg-primary: #0f0b21;
+  --bg-secondary: #171233;
+  --bg-tertiary: #231c47;
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #3b316d;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --success: #10b981;
+  --success-hover: #059669;
+  --font-family: 'Cairo', sans-serif;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  direction: rtl;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  line-height: 1.6;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 650px;
+}
+
+.container {
+  width: 100%;
+}
+
+.tasks_table {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+/* Header */
+.todo_header {
+  background: linear-gradient(135deg, #4c1d95 0%, #2e1065 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.todo_title {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* Buttons & Inputs */
+button.circular {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+  color: white;
+}
+
+button.circular:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.add_button {
+  background-color: var(--primary);
+}
+
+.add_button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Tasks feed container */
+.tasks {
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  padding: 16px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.task-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
+  transform: translateX(-2px);
+}
+
+.task_content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.task-title-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.task_date {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.date-icon {
+  font-size: 14px;
+}
+
+.task_actions {
+  display: flex;
+  align-items: center;
+}
+
+.task_actions_buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.delete_icon {
+  background-color: var(--danger);
+}
+.delete_icon:hover {
+  background-color: var(--danger-hover);
+}
+
+.edit_icon {
+  background-color: #f97316;
+}
+.edit_icon:hover {
+  background-color: #ea580c;
+}
+
+.create_icon {
+  background-color: var(--success);
+}
+.create_icon:hover {
+  background-color: var(--success-hover);
+}
+
+/* Task complete state */
+.finished-task {
+  opacity: 0.6;
+  border-color: #1e293b;
+}
+
+.finished-task .task-title-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.create_icon.finished {
+  background-color: #64748b;
+}
+
+/* Modal Backdrop & Overlay Styling */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(10, 5, 25, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.tasks-modal {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  width: min(90%, 450px);
+  padding: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tasks-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.tasks-modal-header h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.close {
+  cursor: pointer;
+  font-size: 24px;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.close:hover {
+  color: var(--danger);
+}
+
+.tasks-modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tasks-form input {
+  height: 46px;
+  padding: 0 16px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: white;
+  outline: none;
+  transition: var(--transition);
+}
+
+.tasks-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.tasks-form button[type="submit"] {
+  height: 48px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+}
+
+.tasks-form button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Empty State / Assignment */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  color: var(--border-color);
+}
+
+.hidden {
+  display: none !important;
+}

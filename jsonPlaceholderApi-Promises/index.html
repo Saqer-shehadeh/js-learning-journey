@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSONPlaceholder Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="main.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="explorer-wrapper">
+      <header class="explorer-header">
+        <h1>JSONPlaceholder Explorer</h1>
+        <p>Interactive dashboard powered by ES6 Promises and Async Fetch API</p>
+      </header>
+
+      <div class="explorer-grid">
+        <!-- Users Sidebar -->
+        <aside class="explorer-column users-column">
+          <div class="column-header">
+            <h2>Users List</h2>
+            <span class="instruction-badge">Click user to view posts</span>
+          </div>
+          <div id="users" class="list-container">
+            <!-- Dynamically populated -->
+          </div>
+        </aside>
+
+        <!-- Posts Main Area -->
+        <main class="explorer-column posts-column">
+          <div class="column-header">
+            <h2>User Posts</h2>
+            <span class="source-badge">JSONPlaceholder API</span>
+          </div>
+          <div id="Posts" class="list-container">
+            <!-- Dynamically populated -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

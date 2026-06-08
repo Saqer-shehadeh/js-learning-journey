@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مواقيت الصلاة اليومية</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="main.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>مواقيت الصلاة</h1>
+        <p id="currentDateDisplay" class="date-display">جاري تحميل التاريخ...</p>
+        <div class="select-container">
+          <label for="citySelect">اختر المدينة:</label>
+          <select id="citySelect">
+            <option value="Jenin">جنين</option>
+            <option value="Nablus">نابلس</option>
+            <option value="Jerusalem">القدس</option>
+            <option value="Ramallah">رام الله</option>
+          </select>
+        </div>
+      </header>
+      
+      <section class="praysTable">
+        <div class="prayCard">
+          <h1>الفجر</h1>
+          <h3 id="Fajr">--:--</h3>
+          <h4>صلاة الفجر من أعظم الصلوات، وهي بداية اليوم بالطاعة والسكينة.</h4>
+        </div>
+
+        <div class="prayCard">
+          <h1>الشروق</h1>
+          <h3 id="Sunrise">--:--</h3>
+          <h4>وقت الشروق يذكّر ببداية يوم جديد، وبعده يدخل وقت صلاة الضحى.</h4>
+        </div>
+
+        <div class="prayCard">
+          <h1>الظهر</h1>
+          <h3 id="Dhuhr">--:--</h3>
+          <h4>صلاة الظهر تأتي في وسط اليوم، فتجدد النشاط وتربط القلب بالعبادة.</h4>
+        </div>
+
+        <div class="prayCard">
+          <h1>العصر</h1>
+          <h3 id="Asr">--:--</h3>
+          <h4>صلاة العصر عظيمة الشأن، والمحافظة عليها من علامات الحرص.</h4>
+        </div>
+
+        <div class="prayCard">
+          <h1>المغرب</h1>
+          <h3 id="Maghrib">--:--</h3>
+          <h4>صلاة المغرب تأتي بعد غروب الشمس، وفيها ختام جميل لنهار المسلم.</h4>
+        </div>
+
+        <div class="prayCard">
+          <h1>العشاء</h1>
+          <h3 id="Isha">--:--</h3>
+          <h4>صلاة العشاء ختام صلوات اليوم، وفيها راحة وطمأنينة قبل النوم.</h4>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

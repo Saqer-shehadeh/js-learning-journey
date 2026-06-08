@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مدير المهام الذكي</title>
+    <!-- Cairo Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>مدير المهام الذكي 🚀</h1>
+        <p id="welcome-msg" class="welcome-text">جاري تحميل بيانات المهام...</p>
+      </header>
+
+      <section class="controls">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="بحث حي في المهام (بالتصفية)..."
+          />
+        </div>
+
+        <div class="actions">
+          <button id="fetch-btn" class="primary-btn">
+            جلب مهام السيرفر
+          </button>
+          <button id="clear-btn" class="danger-btn">مسح الكل</button>
+        </div>
+      </section>
+
+      <section class="add-task">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="أضف مهمة جديدة للـ LocalStorage..."
+        />
+        <button id="add-btn" class="add-btn-primary">إضافة</button>
+      </section>
+
+      <!-- Loading Indicator -->
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <span>جاري الجلب من السيرفر...</span>
+      </div>
+
+      <!-- Tasks List -->
+      <ul id="task-list" class="task-list"></ul>
+    </div>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
